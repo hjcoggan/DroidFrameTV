@@ -10,7 +10,7 @@
     "wallpapers:local": "python3 scripts/local-wallpapers.py"
   },
   "devDependencies": {
-    "playwright": "1.64.1"
+    "playwright": "1.65.1"
   },
   "license": "MIT"
 }

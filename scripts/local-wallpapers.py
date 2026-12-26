@@ -56,9 +56,11 @@ for e in entries:
 
 sources = WALL / 'SOURCES.json'
 keep = sources.read_text()
-sources.write_text(json.dumps([{'id': c['id']} for c in catalog]))   # temporary: build-materials reads this
-subprocess.run(['node', 'scripts/build-materials.mjs', ','.join(c['id'] for c in catalog)], cwd=ROOT, check=True)
-sources.write_text(keep)
+try:
+    sources.write_text(json.dumps([{'id': c['id']} for c in catalog]))   # temporary: build-materials reads this
+    subprocess.run(['node', 'scripts/build-materials.mjs', ','.join(c['id'] for c in catalog)], cwd=ROOT, check=True)
+finally:
+    sources.write_text(keep)
 out = ROOT / '.local/materials/builder'
 for c in catalog:
     shutil.copy(out / (c['id'] + '-panel.jpg'), WALL)
